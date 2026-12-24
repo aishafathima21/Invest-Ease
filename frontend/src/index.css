@@ -11,3 +11,32 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
+
+
+.nav-link{
+  margin-left:40px;
+}
+
+.footer-tag a {
+  text-decoration: none;
+  color: #666;
+  font-size: 17px;
+  margin-bottom: 20px;
+  transition: color 0.2s ease;
+}
+
+
+
+.footer-links{
+  display:flex;
+  padding:0;
+  list-style:none;
+  margin:0;
+  gap:20px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.footer-links a{
+  text-decoration:none;
+  color:#666;
+}
