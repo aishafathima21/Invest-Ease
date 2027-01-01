@@ -1,102 +1,39 @@
-import React, { useState } from "react";
+import React from "react";
+import { NavLink } from "react-router-dom";
+import { api } from "./useAccountData";
 
-import { Link } from "react-router-dom";
+const pages = ["Dashboard", "Orders", "Holdings", "Positions", "Funds", "Apps"];
 
-const Menu = () => {
-  const [selectedMenu, setSelectedMenu] = useState(0);
-  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
-
-  const handleMenuClick = (index) => {
-    setSelectedMenu(index);
-  };
-
-  const handleProfileClick = (index) => {
-    setIsProfileDropdownOpen(!isProfileDropdownOpen);
-  };
-
-  const menuClass = "menu";
-  const activeMenuClass = "menu selected";
+export default function Menu({ username }) {
+  async function logout() {
+    try {
+      await api.post("/logout");
+      window.location.replace("http://localhost:3000/login");
+    } catch {
+      alert("Unable to log out. Please try again.");
+    }
+  }
 
   return (
     <div className="menu-container">
-      <img src="logo.png" style={{ width: "50px" }} />
-      <div className="menus">
+      <img src="/logo.png" width="40" alt="InvestEase" />
+      <nav className="menus" aria-label="Trading">
         <ul>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/"
-              onClick={() => handleMenuClick(0)}
-            >
-              <p className={selectedMenu === 0 ? activeMenuClass : menuClass}>
-                Dashboard
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/orders"
-              onClick={() => handleMenuClick(1)}
-            >
-              <p className={selectedMenu === 1 ? activeMenuClass : menuClass}>
-                Orders
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/holdings"
-              onClick={() => handleMenuClick(2)}
-            >
-              <p className={selectedMenu === 2 ? activeMenuClass : menuClass}>
-                Holdings
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/positions"
-              onClick={() => handleMenuClick(3)}
-            >
-              <p className={selectedMenu === 3 ? activeMenuClass : menuClass}>
-                Positions
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="funds"
-              onClick={() => handleMenuClick(4)}
-            >
-              <p className={selectedMenu === 4 ? activeMenuClass : menuClass}>
-                Funds
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link
-              style={{ textDecoration: "none" }}
-              to="/apps"
-              onClick={() => handleMenuClick(6)}
-            >
-              <p className={selectedMenu === 6 ? activeMenuClass : menuClass}>
-                Apps
-              </p>
-            </Link>
-          </li>
+          {pages.map(page => (
+            <li key={page}>
+              <NavLink to={page === "Dashboard" ? "/" : "/" + page.toLowerCase()}
+                className={({ isActive }) => isActive ? "menu selected" : "menu"}>
+                {page}
+              </NavLink>
+            </li>
+          ))}
         </ul>
-        <hr />
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar">ZU</div>
-          <p className="username">USERID</p>
+        <div className="profile">
+          <div className="avatar">{username.charAt(0).toUpperCase()}</div>
+          <span className="username">{username}</span>
+          <button onClick={logout}>Logout</button>
         </div>
-      </div>
+      </nav>
     </div>
   );
-};
-
-export default Menu;
+}

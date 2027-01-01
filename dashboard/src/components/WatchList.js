@@ -1,29 +1,101 @@
+import React, { useState, useContext } from "react";
+import GeneralContext from "./GeneralContext";
 
-import React,{useState} from "react";
-import { Tooltip, Grow } from "@mui/material";
+import Tooltip from "@mui/material/Tooltip";
+import Grow from "@mui/material/Grow";
+import KeyboardArrowDown from "@mui/icons-material/KeyboardArrowDown";
+import KeyboardArrowUp from "@mui/icons-material/KeyboardArrowUp";
 
 import { watchlist } from "../data/data";
-import { BarChartOutlined, KeyboardArrowDown, KeyboardArrowUp, MoreHoriz } from "@mui/icons-material";
+import { DoughnutChart } from "./DoughnoutChart";
 
 const WatchList = () => {
+  const [largeRows, setLargeRows] = useState(false);
+  const [search, setSearch] = useState("");
+  const filtered = watchlist.filter(stock =>
+    stock.name.toLowerCase().includes(search.trim().toLowerCase())
+  );
+  const data = {
+    labels: filtered.map(stock => stock.name),
+    datasets: [
+      {
+        label: "Price",
+        data: filtered.map((stock) => stock.price),
+        backgroundColor: [
+          "rgba(255, 99, 132, 0.5)",
+          "rgba(54, 162, 235, 0.5)",
+          "rgba(255, 206, 86, 0.5)",
+          "rgba(75, 192, 192, 0.5)",
+          "rgba(153, 102, 255, 0.5)",
+          "rgba(255, 159, 64, 0.5)",
+        ],
+        borderColor: [
+          "rgba(255, 99, 132, 1)",
+          "rgba(54, 162, 235, 1)",
+          "rgba(255, 206, 86, 1)",
+          "rgba(75, 192, 192, 1)",
+          "rgba(153, 102, 255, 1)",
+          "rgba(255, 159, 64, 1)",
+        ],
+        borderWidth: 1,
+      },
+    ],
+  };
+
+  // export const data = {
+  //   labels: ["Red", "Blue", "Yellow", "Green", "Purple", "Orange"],
+  // datasets: [
+  //   {
+  //     label: "# of Votes",
+  //     data: [12, 19, 3, 5, 2, 3],
+  //     backgroundColor: [
+  //       "rgba(255, 99, 132, 0.2)",
+  //       "rgba(54, 162, 235, 0.2)",
+  //       "rgba(255, 206, 86, 0.2)",
+  //       "rgba(75, 192, 192, 0.2)",
+  //       "rgba(153, 102, 255, 0.2)",
+  //       "rgba(255, 159, 64, 0.2)",
+  //     ],
+  //     borderColor: [
+  //       "rgba(255, 99, 132, 1)",
+  //       "rgba(54, 162, 235, 1)",
+  //       "rgba(255, 206, 86, 1)",
+  //       "rgba(75, 192, 192, 1)",
+  //       "rgba(153, 102, 255, 1)",
+  //       "rgba(255, 159, 64, 1)",
+  //     ],
+  //     borderWidth: 1,
+  //   },
+  // ],
+  // };
+
   return (
-    <div className="watchlist-container">
+    <div id="watchlist" className={largeRows ? "watchlist-container large-rows" : "watchlist-container"}>
       <div className="search-container">
         <input
-          type="text"
+          type="search"
           name="search"
           id="search"
-          placeholder="Search eg:infy, bse, nifty fut weekly, gold mcx"
+          placeholder="Search watchlist"
+          aria-label="Search watchlist"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
           className="search"
         />
-        <span className="counts"> {watchlist.length} / 50</span>
+        <span className="counts">{filtered.length} / {watchlist.length}</span>
+        <button type="button" className="row-size" aria-pressed={largeRows}
+          onClick={() => setLargeRows(value => !value)}>
+          Larger rows
+        </button>
       </div>
 
       <ul className="list">
-        {watchlist.map((stock, index) => {
-          return <WatchListItem stock={stock} key={index} />;
+        {filtered.map((stock) => {
+          return <WatchListItem stock={stock} key={stock.name} />;
         })}
       </ul>
+
+      {filtered.length ? <DoughnutChart data={data} /> : <p role="status">No matching stocks.</p>}
     </div>
   );
 };
@@ -31,18 +103,9 @@ const WatchList = () => {
 export default WatchList;
 
 const WatchListItem = ({ stock }) => {
-  const [showWatchlistActions, setShowWatchlistActions] = useState(false);
-
-  const handleMouseEnter = (e) => {
-    setShowWatchlistActions(true);
-  };
-
-  const handleMouseLeave = (e) => {
-    setShowWatchlistActions(false);
-  };
-
+  const { openOrder } = useContext(GeneralContext);
   return (
-    <li onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+    <li>
       <div className="item">
         <p className={stock.isDown ? "down" : "up"}>{stock.name}</p>
         <div className="itemInfo">
@@ -50,54 +113,22 @@ const WatchListItem = ({ stock }) => {
           {stock.isDown ? (
             <KeyboardArrowDown className="down" />
           ) : (
-            <KeyboardArrowUp className="down" />
+            <KeyboardArrowUp className="up" />
           )}
           <span className="price">{stock.price}</span>
         </div>
       </div>
-      {showWatchlistActions && <WatchListActions uid={stock.name} />}
-    </li>
-  );
-};
-
-const WatchListActions = ({ uid }) => {
-
-  return (
-    <span className="actions">
-      <span>
-        <Tooltip
-          title="Buy (B)"
-          placement="top"
-          arrow
-          TransitionComponent={Grow}
-          
-        >
-          <button className="buy">Buy</button>
-        </Tooltip>
-        <Tooltip
-          title="Sell (S)"
-          placement="top"
-          arrow
-          TransitionComponent={Grow}
-        >
-          <button className="sell">Sell</button>
-        </Tooltip>
-        <Tooltip
-          title="Analytics (A)"
-          placement="top"
-          arrow
-          TransitionComponent={Grow}
-        >
-          <button className="action">
-            <BarChartOutlined className="icon" />
-            </button>
-        </Tooltip>
-        <Tooltip title="More" placement="top" arrow TransitionComponent={Grow}>
-         <button className="action">
-            <MoreHoriz className="icon" />
-            </button>
-        </Tooltip>
+      <span className="actions">
+        <span>
+          {["BUY", "SELL"].map(mode => (
+            <Tooltip key={mode} title={mode + " " + stock.name} placement="top" arrow TransitionComponent={Grow}>
+              <button className={mode.toLowerCase()} onClick={() => openOrder(stock, mode)}>
+                {mode === "BUY" ? "Buy" : "Sell"}
+              </button>
+            </Tooltip>
+          ))}
+        </span>
       </span>
-    </span>
+    </li>
   );
 };

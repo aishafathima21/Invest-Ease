@@ -1,0 +1,56 @@
+.order-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 30, 45, 0.35);
+}
+
+.order-ticket {
+  background: white;
+  padding: 24px;
+  width: min(360px, 80vw);
+  border-radius: 6px;
+  box-shadow: 0 6px 32px rgba(0, 0, 0, 0.16);
+}
+
+.order-ticket h3 {
+  margin-top: 0;
+}
+
+.order-ticket label {
+  display: inline-block;
+  width: 46%;
+  margin-right: 4%;
+  font-size: 14px;
+}
+
+.order-ticket input {
+  margin-top: 6px;
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 1.1rem;
+}
+
+.order-ticket button, .profile button {
+  border: 0;
+  border-radius: 4px;
+  margin-right: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+
+.profile button {
+  margin-left: 12px;
+}
+
+/* sudo selectors */
+.order-ticket button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
