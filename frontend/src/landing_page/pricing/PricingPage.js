@@ -1,18 +1,16 @@
-import React from "react";
-
+import React from 'react';
 import Hero from './Hero';
-import OpenAccount from '../OpenAccount';
-import Brokerage from './Brokerage'
+import OpenAccount from '../OpenAccount'
+import Brokage from './Brokage'
 function PricingPage() {
     return ( 
         <>
             <Hero />
             <OpenAccount/>
-            <Brokerage/>
+            <Brokage/>
         
         </>
      );
 }
-
 
 export default PricingPage;

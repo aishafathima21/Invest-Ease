@@ -1,17 +1,15 @@
-import React from "react";
-
-import Hero from './Hero';
-import CreateTicket from'./CreateTicket'
-
+import React, { useState } from "react";
+import Hero from "./Hero";
+import CreateTicket from "./CreateTicket";
 
 function SupportPage() {
-    return ( 
-        <>
-            <Hero />
-            <CreateTicket />
-        
-        </>
-     );
+  const [query, setQuery] = useState("");
+  return (
+    <>
+      <Hero query={query} onSearch={setQuery} />
+      <CreateTicket query={query} />
+    </>
+  );
 }
 
 export default SupportPage;

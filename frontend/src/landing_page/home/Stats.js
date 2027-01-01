@@ -34,10 +34,10 @@ function Stats() {
           </p>
         </div>
         <div className="col-6 p-5">
-                  <img src="media/images/ecosystem.png " style={{ width: "90%" }}></img>
+                  <img src="media/images/ecosystem.png" alt="" style={{ width: "90%" }}></img>
                   <div className="text-center">
-                      <a href="" className="mx-5" style={{textDecoration:"none"}}>Explore our Products <i class="fa-solid fa-arrow-right-long"></i></a>
-                      <a href=""  style={{textDecoration:"none"}}>Try Kite demo <i class="fa-solid fa-arrow-right-long"></i></a>
+                      <a href="/product" className="mx-5" style={{textDecoration:"none"}}>Explore our Products <i className="fa-solid fa-arrow-right-long"></i></a>
+                      <a href="/login"  style={{textDecoration:"none"}}>Try InvestEase <i className="fa-solid fa-arrow-right-long"></i></a>
                   </div>
         </div>
       </div>

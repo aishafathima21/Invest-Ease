@@ -12,12 +12,11 @@ code {
     monospace;
 }
 
-
 .nav-link{
   margin-left:40px;
 }
 
-.footer-tag a {
+.footer-tag a, .footer-tag span {
   text-decoration: none;
   color: #666;
   font-size: 17px;
@@ -36,7 +35,90 @@ code {
   flex-wrap:wrap;
   justify-content:center;
 }
-.footer-links a{
+.footer-links a, .footer-links span{
   text-decoration:none;
   color:#666;
+}
+
+#supportHero{
+  background-color:rgb(56,126,209);
+  color:white;
+}
+#supportHero a{
+  color:white;
+  margin:5px;
+}
+
+#supportHero a:hover{
+  color:blue;
+}
+
+#supportWrapper{
+  display:flex;
+  justify-content: space-between;
+  margin:0 150px;
+}
+
+#supportHero input{
+  padding:15px 50px;
+  width:100%;
+  font-size:20px ;
+  border-radius: 10px;
+  border:none;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 75vh;
+    padding: 20px;
+}
+
+.auth-container form {
+    width: 100%;
+    max-width: 400px;
+    padding: 35px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+}
+
+.auth-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #424242;
+}
+
+.auth-container label {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #387ed1;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.auth-container button:hover {
+    background-color: #2868b5;
+}
+
+.auth-container p {
+    text-align: center;
+    margin-top: 20px;
 }

@@ -2,7 +2,7 @@ import React from "react";
 
 function Universe() {
   return (
-    <div className="container mt-5">
+    <div id="universe" className="container mt-5">
       <div className="row text-center">
         <h1>The Zerodha Universe</h1>
         <p>
@@ -11,7 +11,7 @@ function Universe() {
         </p>
 
         <div className="col-4 p-3 mt-5">
-          <img src="media/images/smallcaseLogo.png"></img>
+          <img src="media/images/smallcaseLogo.png" alt="Smallcase"></img>
           <p className="text-small text-muted">Thematic Investment Platform</p>
         </div>
         <div className="col-4 p-3 mt-5">
@@ -37,7 +37,7 @@ function Universe() {
             src="media/images/zerodhaFundhouse.png"
             className="img-fluid"
             style={{ width: "250px" }}
-            alt="Streak Logo"
+            alt="Zerodha Fund House"
           ></img>
           <p className="text-small text-muted">Asset management</p>
         </div>
@@ -46,7 +46,7 @@ function Universe() {
             src="media/images/goldenpiLogo.png"
             className="img-fluid"
             style={{ width: "250px" }}
-            alt="Streak Logo"
+            alt="GoldenPi"
           ></img>
           <p className="text-small text-muted">Bonds trading platform</p>
         </div>
@@ -55,16 +55,16 @@ function Universe() {
             src="media/images/dittoLogo.png"
             className="img-fluid"
             style={{ width: "250px" }}
-            alt="Streak Logo"
+            alt="Ditto"
           ></img>
-          <p className="text-small text-muted">Insuranse</p>
+          <p className="text-small text-muted">Insurance</p>
         </div>
-        <button
+        <a href="/signup"
           className="p-2 btn btn-primary fs-5 mb-5"
           style={{ width: "20%", margin: "0 auto" }}
         >
           Sign up Now
-        </button>
+        </a>
       </div>
     </div>
   );

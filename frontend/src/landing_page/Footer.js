@@ -15,41 +15,32 @@ function Footer() {
         </div>
         <div className="col footer-tag">
           <p>Company</p>
-          <a href="">About</a>
+          <a href="/about">About</a>
           <br></br>
-          <a href="">Products</a>
+          <a href="/product">Products</a>
           <br></br>
-          <a href="">Pricing</a> <br></br>
-          <a href="">Referral programme</a>
-          <br></br>
-          <a href="">Careers</a>
-          <br></br>
-          <a href="">Zerodha.tech</a>
-          <br></br>
-          <a href="">Press & media</a>
-          <br></br>
-          <a href="">Zerodha cares(CSR)</a>
-          <br></br>
+          <a href="/pricing">Pricing</a> <br></br>
+          <a href="https://zerodha.tech/">Zerodha.tech</a>
         </div>
         <div className="col footer-tag">
           <p>Support</p>
-          <a href="">Contact</a>
+          <a href="/support">Contact</a>
           <br></br>
-          <a href="">Support portal</a>
+          <a href="/support">Support portal</a>
           <br></br>
-          <a href="">Z-connect blog</a> <br></br>
-          <a href="">List of charges</a>
+          <a href="https://zerodha.com/z-connect/">Z-Connect blog</a> <br></br>
+          <a href="/pricing">List of charges</a>
           <br></br>
-          <a href="">Downloads & resources</a>
+          <a href="https://zerodha.com/varsity/">Investor education</a>
           <br></br>
         </div>
         <div className="col footer-tag">
           <p>Account</p>
-          <a href="">Open an account</a>
+          <a href="/signup">Open an account</a>
           <br></br>
-          <a href="">Fund transfer</a>
+          <a href="http://localhost:3001/funds">Funds</a>
           <br></br>
-          <a href="">60 day challenge</a> <br></br>
+          <a href="/login">Login</a> <br></br>
         </div>
       </div>
 
@@ -121,26 +112,18 @@ function Footer() {
                 <div className="row">
                     <ul className="footer-links">
                         <li>
-                            <a rel="nofollow" href="">NSE</a>
+                            <span>NSE</span>
                         </li>
                         <li>
-                            <a rel="nofollow" href="">BSE </a>
+                            <span>BSE </span>
                         </li>
                         <li>
-                            <a rel="nofollow" href="">MCX</a>
+                            <span>MCX</span>
                         </li>
                         <li>
-                            <a rel="nofollow" href="">MSEI</a>
+                            <span>MSEI</span>
                         </li>
-                        <li>
-                            <a href=""> Terms & conditions</a>
-                        </li>
-                        <li>
-                            <a href=""> Policies & procedures</a>
-                        </li>
-                        <li>
-                            <a href="">Privacy policy</a>
-                        </li>
+                        <li><a href="/support">Help topics</a></li>
                         </ul>
 
                 </div>

@@ -1,24 +1,24 @@
 import React from 'react';
 
-function Hero() {
-    return ( 
+function Hero({ query, onSearch }) {
+    return (
         <div className='container-fluid' id="supportHero">
             <div className=' p-5 'id='supportWrapper'>
                 <h4>Support Portal</h4>
-                <a href="">Track Tickets</a>
+                <a href="/login">Login</a>
             </div>
 
              <div className='row p-5 mt-3'>
                 <div className='col-6 p-3'>
                     <h1 className='fs-3'>
-                        Search for an answer or browse help topics to create a ticket
+                        Search or browse help topics
                     </h1>
-                    <input placeholder='Eg.how do i activate F&O' />
+                    <input type="search" aria-label="Search help topics" placeholder="Search for a topic" value={query} onChange={e => onSearch(e.target.value)} />
                     <br />
-                    <a href="">Track account opening</a>
-                    <a href="">Track segement activation</a>
-                    <a href="">Intraday margins</a>
-                     <a href="">Kite user manual</a>
+                    <span className="me-3">Track account opening</span>
+                    <span className="me-3">Track segment activation</span>
+                    <a href="/pricing">Intraday margins</a>
+                     <span className="me-3">Kite user manual</span>
 
                 </div>
                 <div className='col-1'></div>
@@ -28,10 +28,10 @@ function Hero() {
                     </h1>
                     <ol style={{lineHeight:2.5}}>
                         <li>
-                            <a href="">Current Takeovers and Delisting -January 2024</a>
+                            <span className="me-3">Current Takeovers and Delisting -January 2024</span>
                         </li>
                          <li>
-                            <a href="">Latest Intraday leverages -MIS & CO</a>
+                            <span className="me-3">Latest Intraday leverages -MIS & CO</span>
                         </li>
 
                     </ol>

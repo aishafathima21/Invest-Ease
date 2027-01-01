@@ -2,13 +2,13 @@ import React from 'react';
 
 
 function Hero() {
-    return ( 
+    return (
         <div className='container p-5 mb-5'>
             <div className='row text-center'>
-                <img src="media/images/homeHero.png" alt="hero image" className="mb-5"></img>
+                <img src="media/images/homeHero.png" alt="InvestEase trading dashboard" className="mb-5"></img>
                 <h1 className='mt-5'>Invest in everything</h1>
                 <p>Online platform to invest in stocks, IPOs, derivatives, mutual funds, ETFs, bonds, and more.</p>
-                <button className='p-2 btn btn-primary fs-5 mb-5' style={{width:"20%",margin:"0 auto"}}>Signup Now</button>
+                <a href="/signup" className='p-2 btn btn-primary fs-5 mb-5' style={{width:"20%",margin:"0 auto"}}>Signup Now</a>
             </div>
 
         </div>
