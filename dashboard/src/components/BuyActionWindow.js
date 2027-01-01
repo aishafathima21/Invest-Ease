@@ -1,3 +1,4 @@
+import { apiBase } from "../urls";
 import React, { useState } from "react";
 import axios from "axios";
 import "./BuyActionWindow.css";
@@ -15,7 +16,7 @@ export default function BuyActionWindow({ stock, mode, onClose, onSuccess }) {
     setPending(true);
     setError("");
     try {
-      await axios.post("http://localhost:3002/newOrder", {
+      await axios.post(apiBase + "/newOrder", {
         name: stock.name, qty: Number(qty), price: Number(price), mode
       }, { withCredentials: true });
       onSuccess();

@@ -1,9 +1,10 @@
+import { apiBase, loginUrl } from "../urls";
 import { useContext, useEffect, useState } from "react";
 import axios from "axios";
 import GeneralContext from "./GeneralContext";
 
 export const api = axios.create({
-  baseURL: "http://localhost:3002",
+  baseURL: apiBase,
   withCredentials: true,
 });
 
@@ -21,7 +22,7 @@ export function useAccountData(path) {
       })
       .catch(err => {
         if (controller.signal.aborted) return;
-        if (err.response?.status === 401) window.location.replace("http://localhost:3000/login");
+        if (err.response?.status === 401) window.location.replace(loginUrl);
         else setError(true);
       });
     return () => controller.abort();

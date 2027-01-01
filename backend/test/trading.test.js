@@ -55,6 +55,43 @@ test("authentication, trading and account isolation", async (t) => {
     await once(server, "listening");
     t.after(() => server.close());
     const base = "http://127.0.0.1:" + server.address().port;
+    const production = process.env.NODE_ENV === "production";
+
+    await t.test("health and browser routing", async () => {
+        const health = await fetch(base + "/healthz");
+        assert.equal(health.status, 200);
+        assert.deepEqual(await health.json(), { ready: true });
+        const verify = await fetch(base + "/verify", { headers: { Origin: "http://localhost:3001" } });
+        assert.equal(verify.status, 401);
+        assert.equal(verify.headers.get("access-control-allow-origin"), production ? null : "http://localhost:3001");
+        assert.match(verify.headers.get("content-type"), /application\/json/);
+    });
+
+    if (production) {
+        await t.test("serves both builds, deep links, and static assets", async () => {
+            const navigate = path => fetch(base + path, { headers: { Accept: "text/html" } });
+            for (const [prefix, pages] of [
+                ["", ["/", "/login", "/signup", "/support"]],
+                ["/dashboard", ["/", "/orders", "/holdings", "/positions", "/funds", "/apps"]]
+            ]) {
+                const home = await navigate(prefix + "/");
+                assert.equal(home.status, 200);
+                const html = await home.text();
+                for (const page of pages) {
+                    const response = await navigate(prefix + page);
+                    assert.equal(response.status, 200);
+                    assert.equal(await response.text(), html, prefix + page);
+                }
+                const bundle = html.match(/src="([^"]*\/static\/js\/main\.[^"]+\.js)"/);
+                assert.ok(bundle && bundle[1].startsWith(prefix + "/static/js/"));
+                const script = await fetch(base + bundle[1]);
+                assert.equal(script.status, 200);
+                assert.match(script.headers.get("content-type"), /javascript/);
+                assert.doesNotMatch(await script.text(), /http:\/\/localhost:300[012]\b/);
+                assert.equal((await navigate(prefix + "/static/missing.js")).status, 404);
+            }
+        });
+    }
 
     function client() {
         let cookie = "";
@@ -65,7 +102,12 @@ test("authentication, trading and account isolation", async (t) => {
                 body: JSON.stringify(body)
             });
             const setCookie = response.headers.get("set-cookie");
-            if (setCookie) cookie = setCookie.split(";")[0];
+            if (setCookie) {
+                assert.match(setCookie, /HttpOnly/);
+                assert.match(setCookie, /SameSite=Lax/);
+                assert.equal(setCookie.includes("Secure"), production);
+                cookie = setCookie.split(";")[0];
+            }
             const data = await response.json();
             assert.equal(response.status, status, path + " " + (data.message || ""));
             return data;

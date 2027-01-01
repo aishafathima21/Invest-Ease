@@ -1,3 +1,4 @@
+import { apiBase, loginUrl } from "../urls";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 
@@ -12,7 +13,7 @@ const Home = () => {
     const verifyUser = async () => {
       try {
         const { data } = await axios.get(
-          "http://localhost:3002/verify",
+          apiBase + "/verify",
           { withCredentials: true }
         );
 
@@ -20,10 +21,10 @@ const Home = () => {
           setIsAuthenticated(true);
           setUsername(data.username);
         } else {
-          window.location.replace("http://localhost:3000/login");
+          window.location.replace(loginUrl);
         }
       } catch (error) {
-        window.location.replace("http://localhost:3000/login");
+        window.location.replace(loginUrl);
       }
     };
 

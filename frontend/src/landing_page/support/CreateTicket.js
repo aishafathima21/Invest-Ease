@@ -1,3 +1,4 @@
+import { dashboardBase } from "../../urls";
 import React from "react";
 
 const groups = [
@@ -21,7 +22,7 @@ const groups = [
       { label: "Login credentials", href: "/login" },
       { label: "Account Modifications and Segment Addition" },
       { label: "DP ID and bank details" },
-      { label: "Your Profile", href: "http://localhost:3001/" },
+      { label: "Your Profile", href: dashboardBase + "/" },
       { label: "Transfer and conversion of shares" },
     ],
   },
@@ -42,8 +43,8 @@ const groups = [
     title: "Funds",
     icon: "fa-solid fa-box",
     topics: [
-      { label: "Adding Funds", href: "http://localhost:3001/funds" },
-      { label: "Fund Withdrawal", href: "http://localhost:3001/funds" },
+      { label: "Adding Funds", href: dashboardBase + "/funds" },
+      { label: "Fund Withdrawal", href: dashboardBase + "/funds" },
       { label: "eMandates" },
       { label: "Adding Bank Accounts" },
     ],
@@ -54,7 +55,7 @@ const groups = [
     topics: [
       { label: "Reports" },
       { label: "Ledger" },
-      { label: "Portfolio", href: "http://localhost:3001/holdings" },
+      { label: "Portfolio", href: dashboardBase + "/holdings" },
       { label: "60 Day Challenge" },
       { label: "IPO" },
       { label: "Referral Program" },

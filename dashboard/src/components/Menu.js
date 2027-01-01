@@ -1,3 +1,4 @@
+import { loginUrl } from "../urls";
 import React from "react";
 import { NavLink } from "react-router-dom";
 import { api } from "./useAccountData";
@@ -8,7 +9,7 @@ export default function Menu({ username }) {
   async function logout() {
     try {
       await api.post("/logout");
-      window.location.replace("http://localhost:3000/login");
+      window.location.replace(loginUrl);
     } catch {
       alert("Unable to log out. Please try again.");
     }
@@ -16,7 +17,7 @@ export default function Menu({ username }) {
 
   return (
     <div className="menu-container">
-      <img src="/logo.png" width="40" alt="InvestEase" />
+      <img src={process.env.PUBLIC_URL + "/logo.png"} width="40" alt="InvestEase" />
       <nav className="menus" aria-label="Trading">
         <ul>
           {pages.map(page => (

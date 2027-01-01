@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: investease
+    runtime: node
+    plan: free
+    buildCommand: >-
+      npm --prefix backend ci &&
+      npm --prefix frontend ci --include=dev &&
+      npm --prefix dashboard ci --include=dev &&
+      npm --prefix frontend run build &&
+      PUBLIC_URL=/dashboard npm --prefix dashboard run build
+    startCommand: node backend/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22.x"
+      - key: NODE_ENV
+        value: production
+      - key: GENERATE_SOURCEMAP
+        value: "false"
+      - key: MONGO_URL
+        sync: false
+      - key: TOKEN_KEY
+        generateValue: true

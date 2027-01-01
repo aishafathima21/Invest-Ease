@@ -161,12 +161,30 @@ npm.cmd --prefix dashboard test -- --runInBand --watchAll=false
 npm.cmd --prefix frontend test -- --runInBand --watchAll=false
 
 npm.cmd --prefix frontend run build
+$env:PUBLIC_URL = '/dashboard'
 npm.cmd --prefix dashboard run build
+Remove-Item Env:PUBLIC_URL
+
+$env:NODE_ENV = 'production'
+npm.cmd --prefix backend test
+Remove-Item Env:NODE_ENV
 ```
 
-The builds write to `frontend/build/` and `dashboard/build/`. Before hosting the application, update the localhost API addresses, redirects, and allowed origins together.
+The builds write to `frontend/build/` and `dashboard/build/`. The production test also checks page refreshes, asset paths, and session cookie settings. Set `PUBLIC_URL` only for the dashboard build.
 
 </details>
+
+## Deploy on Render
+
+The [Render Blueprint](render.yaml) runs one free Node web service. Express serves the website at `/`, the trading dashboard at `/dashboard/`, and the API on the same HTTPS origin. Local development still uses three ports.
+
+1. In [MongoDB Atlas](https://cloud.mongodb.com/), create a dedicated database user with read and write access to a separate demo database. Copy the driver connection string with that database name.
+2. Once the deployment files are on GitHub, open [Render](https://dashboard.render.com/), choose **New → Blueprint**, and connect the repository's `main` branch.
+3. Review the free service and provide the private connection string as `MONGO_URL`. Render generates `TOKEN_KEY` and supplies the listening port. Keep credentials out of Git.
+4. Copy all ranges under **Connect → Outbound** on the service and add them to the [Atlas IP access list](https://www.mongodb.com/docs/atlas/security/ip-access-list/). If the first deploy timed out, redeploy after access becomes active.
+5. Check that `/healthz` returns `{"ready":true}`. Register a demo user, open a simulated order, refresh `/dashboard/holdings`, and verify logout.
+
+The [free service](https://render.com/docs/free) can take time to wake after inactivity. Keep the public demo separate from personal data.
 
 ## Future Enhancements
 
@@ -175,7 +193,6 @@ The builds write to `frontend/build/` and `dashboard/build/`. Before hosting the
 - Implement funds management and transaction history.
 - Support price alerts and notifications.
 - Let users save personalized watchlists.
-- Deploy the frontend, dashboard, and API to the cloud.
 
 ## Author
 

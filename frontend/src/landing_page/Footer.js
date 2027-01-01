@@ -1,3 +1,4 @@
+import { dashboardBase } from "../urls";
 import React from "react";
 
 function Footer() {
@@ -38,7 +39,7 @@ function Footer() {
           <p>Account</p>
           <a href="/signup">Open an account</a>
           <br></br>
-          <a href="http://localhost:3001/funds">Funds</a>
+          <a href={dashboardBase + "/funds"}>Funds</a>
           <br></br>
           <a href="/login">Login</a> <br></br>
         </div>

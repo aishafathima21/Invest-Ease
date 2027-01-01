@@ -4,8 +4,8 @@ function Navbar() {
   return (
       <nav className="navbar navbar-expand-lg  border-bottom" style={{backgroundColor:"#FFF"}}>
         <div className="container p-2">
-          <Link className="navbar-brand" to="/">
-            <img src="media/images/logo.svg" style={{width:"25%"}} alt="logo"></img>
+          <Link className="navbar-brand fw-semibold text-primary" to="/">
+            InvestEase <small className="badge text-bg-light">Demo</small>
           </Link>
           <button
             className="navbar-toggler"

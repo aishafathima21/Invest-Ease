@@ -16,13 +16,21 @@ const authRoute = require("./routes/AuthRoute");
 
 const app = express(); //aplication create
 
-app.use(cors({
-    origin: [
-        "http://localhost:3000",
-        "http://localhost:3001"
-    ],
-    credentials: true
-}));
+const production = process.env.NODE_ENV === "production";
+if (!production) {
+    app.use(cors({
+        origin: [
+            "http://localhost:3000",
+            "http://localhost:3001"
+        ],
+        credentials: true
+    }));
+}
+
+app.get("/healthz", (req, res) => {
+    const ready = mongoose.connection.readyState === 1;
+    res.status(ready ? 200 : 503).json({ ready });
+});
 
 app.use(bodyParser.json());
 app.use(cookieParser());
@@ -276,6 +284,30 @@ app.post("/newOrder", verifyUser, async (req, res) => {
     res.json({ success: true, message: mode + " order successful" });
 });
 
+// Serve both React apps on the same origin as the API in production.
+if (production) {
+    const path = require("node:path");
+    const fs = require("node:fs");
+    const dashboard = path.resolve(__dirname, "../dashboard/build");
+    const website = path.resolve(__dirname, "../frontend/build");
+
+    function serveReactApp(prefix, root) {
+        if (!fs.existsSync(path.join(root, "index.html"))) {
+            throw new Error("Missing React build at " + root + ". Build both apps before starting the server.");
+        }
+        app.use(prefix, express.static(root), (req, res) => {
+            // Only browser navigation should fall back to the React router.
+            if (req.method !== "GET" || path.extname(req.path) || !req.get("Accept")?.includes("text/html")) {
+                return res.sendStatus(404);
+            }
+            res.sendFile("index.html", { root });
+        });
+    }
+
+    serveReactApp("/dashboard", dashboard);
+    serveReactApp("/", website);
+}
+
 app.use((error, req, res, next) => {
     if (res.headersSent) return next(error);
     const status = error.status === 400 ? 400 : 500;
@@ -287,7 +319,7 @@ app.use((error, req, res, next) => {
 
 //application trigger
 if (require.main === module) {
-    if (!uri || !process.env.TOKEN_KEY) throw new Error("Set MONGO_URL and TOKEN_KEY in backend/.env");
+    if (!uri || !process.env.TOKEN_KEY) throw new Error("Set MONGO_URL and TOKEN_KEY in the environment or backend/.env");
     mongoose.connect(uri)
         .then(() => {
             console.log("DB connected");

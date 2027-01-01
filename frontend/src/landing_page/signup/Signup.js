@@ -1,3 +1,4 @@
+import { apiBase, dashboardBase } from "../../urls";
 import React, { useState } from "react";
 import axios from "axios";
 import { Link } from "react-router-dom";
@@ -26,13 +27,13 @@ function Signup() {
 
         try {
             const { data } = await axios.post(
-                "http://localhost:3002/signup",
+                apiBase + "/signup",
                 inputValue,
                 { withCredentials: true }
             );
 
             if (data.success) {
-                window.location.href = "http://localhost:3001";
+                window.location.href = dashboardBase + "/";
             }
         } catch (error) {
             setPending(false);
@@ -45,7 +46,8 @@ function Signup() {
     return (
         <div className="auth-container">
             <form onSubmit={handleSubmit}>
-                <h2>Create your account</h2>
+                <h2>Create your InvestEase account</h2>
+                <p className="text-muted small">This demo uses simulated trades. Choose a unique password and never enter brokerage credentials.</p>
 
                 <label htmlFor="username">Username</label>
                 <input

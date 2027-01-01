@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useMatch } from "react-router-dom";
 import './index.css';
 import Login from "./landing_page/login/Login";
 import { ToastContainer } from "react-toastify";
@@ -15,6 +15,15 @@ import PricingPage from './landing_page/pricing/PricingPage';
 import SupportPage from './landing_page/support/SupportPage';
 import NotFound from './landing_page/NotFound';
 
+
+function SiteFooter() {
+  const login = useMatch("/login");
+  const signup = useMatch("/signup");
+  if (login || signup) {
+    return <footer className="text-center text-muted small py-3">InvestEase is an independent educational project. No real money is involved.</footer>;
+  }
+  return <Footer />;
+}
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
@@ -31,6 +40,6 @@ root.render(
       <Route path="*" element={<NotFound/>}/>
     </Routes>
     <ToastContainer position="top-center" autoClose={6000} />
-    <Footer />
+    <SiteFooter />
   </BrowserRouter>
 );
