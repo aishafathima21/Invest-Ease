@@ -20,29 +20,51 @@ The application features secure user authentication, RESTful APIs, dynamic data 
 
 ## Key Features
 
-| Feature | What you can do |
-| --- | --- |
-| Account access | Register, sign in, and view your own trading activity through protected routes. |
-| Interactive watchlist | Search by stock symbol, filter the chart, resize the watchlist, and switch to larger rows. |
-| Order entry | Enter a quantity and price, review the order value, and place a buy or sell order. |
-| Holdings and positions | Track share quantities, average purchase cost, current value, and unrealized profit or loss. |
-| Order history | Review completed trades with the most recent order first. |
-| Charts and help | Explore stock prices through interactive charts and search support topics. |
+- 🔑 **Account access**  
+  Register, sign in, and view your own trading activity through protected routes.
+
+- 📋 **Interactive watchlist**  
+  Search by stock symbol, filter the chart, resize the watchlist, and switch to larger rows.
+
+- 🛒 **Order entry**  
+  Enter a quantity and price, review the order value, and place a buy or sell order.
+
+- 💼 **Holdings and positions**  
+  Track share quantities, average purchase cost, current value, and unrealized profit or loss.
+
+- 🕒 **Order history**  
+  Review completed trades with the most recent order first.
+
+- 📈 **Charts and help**  
+  Explore stock prices through interactive charts and search support topics.
 
 **Watchlist controls** — Drag the divider sideways on desktop or vertically on narrow screens. Double-click to reset it. For keyboard control, focus the divider with <kbd>Tab</kbd>, resize with the arrow keys, and press <kbd>Enter</kbd> to reset. Select **Larger rows** to increase text size and spacing.
 
 ## Technology Stack
 
-| Layer | Technologies |
-| --- | --- |
-| Frontend | React.js, JavaScript, HTML5, CSS3, Bootstrap, Material UI |
-| Routing and API requests | React Router, Axios |
-| Backend | Node.js, Express.js, REST APIs |
-| Database | MongoDB, Mongoose |
-| Authentication | JSON Web Tokens, bcryptjs, HTTP-only cookies |
-| Data visualization | Chart.js, react-chartjs-2 |
-| Testing | Node.js test runner, Jest, React Testing Library |
-| Version control | Git, GitHub |
+- 💻 **Frontend**  
+  React.js, JavaScript, HTML5, CSS3, Bootstrap, Material UI
+
+- 🔗 **Routing and API requests**  
+  React Router, Axios
+
+- ⚙️ **Backend**  
+  Node.js, Express.js, REST APIs
+
+- 🗄️ **Database**  
+  MongoDB, Mongoose
+
+- 🔐 **Authentication**  
+  JSON Web Tokens, bcryptjs, HTTP-only cookies
+
+- 📊 **Data visualization**  
+  Chart.js, react-chartjs-2
+
+- 🧪 **Testing**  
+  Node.js test runner, Jest, React Testing Library
+
+- 🌿 **Version control**  
+  Git, GitHub
 
 The API uses bcrypt to hash passwords and verifies the signed session token on protected requests. Each accepted order updates the order history, holding, and open delivery position in one MongoDB transaction. If a write fails, the entire transaction rolls back.
 
